@@ -17,7 +17,8 @@ title: OTA Update
 TODO describe Arduino IDE OTA process
 
 #### Requirements
- - The ESP and the Computer must be connected to the Same network.
+ - The ESP and the Computer must be connected to the same network.
+ - Arduino version <= 1.6.5 (1.6.6 are not supported!)
 
 
 ## HTTP Server
@@ -34,7 +35,7 @@ It is possible to download updates from every IP or domain address on the Networ
 
 ##### simple updater
 
-the Simple Updater downloads the File every time the function is called.
+the Simple Updater downloads the file every time the function is called.
 
 ```cpp
 ESPhttpUpdate.update("192.168.0.2", 80, "/arduino.bin");
@@ -46,7 +47,7 @@ Its possible to point to a script at the server.
 If a version String is delivered to the Function this String will be send to the server.
 A Server side Update check is now possible.
 
-the Server can return a binary file for update (Header 200)
+The Server can return a binary file for update (Header 200)
 or it return header 304 to notify the ESP that no Update is needed.
 
 ```cpp
@@ -72,7 +73,7 @@ for the simple Updater the Server only needs to deliver the binary file for upda
 
 ##### advanced updater
 
-for advanced update management a Script needs to run at the Server side, for example a PHP script.
+for advanced update management a script needs to run at the Server side, for example a PHP script.
 at every Update request the the ESP sends some informations in the Header to the Server
 
 example Header data:
@@ -145,6 +146,7 @@ if(isset($db[$_SERVER['HTTP_X_ESP8266_STA_MAC']])) {
 	} else {
 		header($_SERVER["SERVER_PROTOCOL"].' 304 Not Modified', true, 304);
 	}
+	exit();
 }
 
 header($_SERVER["SERVER_PROTOCOL"].' 500 no version for ESP MAC', true, 500);
